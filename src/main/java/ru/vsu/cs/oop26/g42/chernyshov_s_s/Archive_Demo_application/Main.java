@@ -14,12 +14,13 @@ import java.util.Scanner;
 public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
+    private static final String LINE = "==========================================";
 
     public static void main(String[] args) throws IOException {
         Archiver archiver = new Archiver();
 
         System.out.println("Archiver App Demo using my archive library");
-        System.out.println("==========================================");
+        System.out.println(LINE);
 
         boolean running = true;
         while (running) {
@@ -44,6 +45,7 @@ public class Main {
         boolean back = false;
 
         while (!back) {
+            System.out.println(LINE);
             System.out.println("""
                     
                     Create archive menu:
@@ -103,11 +105,10 @@ public class Main {
             System.out.println("Name not set - defaulting to 'archive.myar'.");
             name = "archive.myar";
         }
-        Compression compression = CompressionType.fromId(compressionID).getCompression();
 
         System.out.printf("Creating archive '%s' (compression=%d) with %d file(s)...%n",
                 name, compressionID, files.size());
-        archiver.createArchiveToFile(files, name, compression);
+        archiver.createArchiveToFile(files, name, CompressionType.fromId(compressionID).getCompression());
         System.out.println("Done");
     }
 
@@ -117,6 +118,7 @@ public class Main {
         boolean back = false;
 
         while (!back) {
+            System.out.println(LINE);
             System.out.println("""
                     
                     Extract archive menu:
