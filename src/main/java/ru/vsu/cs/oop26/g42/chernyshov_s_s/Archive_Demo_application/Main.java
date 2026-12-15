@@ -42,10 +42,13 @@ public class Main {
         String name = null;
         int compressionID = 0;
         List<String> files = new ArrayList<>();
-        boolean back = false;
+        boolean nextStep = false;
 
-        while (!back) {
+        while (!nextStep) {
             System.out.println(LINE);
+            System.out.println("Files: " + (files.isEmpty() ? "None" : String.join(", ", files)));
+            System.out.println("Choosen compression: " + switch (compressionID) {case 0 -> "None"; case 1 -> "RLE"; case 2 -> "LZW"; default -> "Unknown";});
+            System.out.println("Choosen name: " + (name == null ? "archive.myar" : name));
             System.out.println("""
                     
                     Create archive menu:
@@ -54,8 +57,7 @@ public class Main {
                       3 - Set compression (0-None, 1-RLE, 2-LZW)
                       4 - Set name
                       5 - Create
-                      0 - Exit
-                    """);
+                      0 - Exit""");
             int choice = readInt("> ");
             switch (choice) {
                 case 1 -> {
@@ -89,8 +91,13 @@ public class Main {
                         compressionID = 0;
                     }
                 }
-                case 4 -> name = readLine("Archive name: ");
-                case 5 -> back = true;
+                case 4 -> {
+                    name = readLine("Archive name: ");
+                    if (name.isEmpty()) name = "archive.myar";
+                    if (name.length() < 6) name = name + ".myar";
+                    if (!name.endsWith(".myar")) name = name + ".myar";
+                }
+                case 5 -> nextStep = true;
                 case 0 -> System.exit(0);
                 default -> System.out.println("Unknown option.");
             }
@@ -115,18 +122,19 @@ public class Main {
     private static void extractArchiveFlow(Archiver archiver) throws IOException {
         String archivePath = null;
         String outputDir = null;
-        boolean back = false;
+        boolean nextStep = false;
 
-        while (!back) {
+        while (!nextStep) {
             System.out.println(LINE);
+            System.out.println("Choosen archive: " + (archivePath == null ? "None" : archivePath));
+            System.out.println("Choosen directory: " + (outputDir == null ? "./" : outputDir));
             System.out.println("""
                     
                     Extract archive menu:
                       1 - Choose archive
                       2 - Set output directory
-                      3 - Back
-                      0 - Exit
-                    """);
+                      3 - Extract
+                      0 - Exit""");
             int choice = readInt("> ");
             switch (choice) {
                 case 1 -> {
@@ -138,7 +146,7 @@ public class Main {
                     }
                 }
                 case 2 -> outputDir = readLine("Output directory: ");
-                case 3 -> back = true;
+                case 3 -> nextStep = true;
                 case 0 -> System.exit(0);
                 default -> System.out.println("Unknown option");
             }
